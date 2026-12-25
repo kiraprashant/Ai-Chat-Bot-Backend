@@ -6,7 +6,7 @@ import {GenAI,getOllamaModels,UpdateTotalTokens} from "../Controller/AIIntegrati
 
 const Router = express.Router();
 
-Router.route("/chat-bot").post(GenAI);
+Router.route("/chat-bot").post(Auth,GenAI);
 
 Router.route("/List-Model").get(Auth,getOllamaModels);
 

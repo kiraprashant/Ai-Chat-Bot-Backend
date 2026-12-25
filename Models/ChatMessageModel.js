@@ -3,17 +3,14 @@ import mongoose from "mongoose";
 const ChatMessageSchema = new mongoose.Schema({
 
   UserId: {
-    type: mongoose.Schema.Types.ObjectId,
+    type: String,
     ref: "User",
-    required: true,
-    index: true,
+  
   },
 
   ChatId: {
-    type: mongoose.Schema.Types.ObjectId,
-    ref: "ChatHistory",
+    type: String,
     required: true,
-    index: true,
   },
 
   MessageId: {

@@ -2,10 +2,13 @@ import mongoose from "mongoose";
 
 const ChatHistorySchema = new mongoose.Schema({
   UserId: {
-    type: mongoose.Schema.Types.ObjectId,
-    ref: "User",
+    type: String,
+    // ref: "User",
+  },
+  ChatId: {
+    type: String,
     required: true,
-    index: true,
+    // ref: "User",
   },
 
   Title: {
