@@ -3,7 +3,7 @@ import ChatMessageModel from "../Models/ChatMessageModel.js";
 
 export const AddChatMessage = async (req, res) => {
   try {
-    const { ChatId, MessageId, Name, Content , Role} = req.body;
+    const { ChatId, MessageId, Name, Content , Role , Model = "Human"} = req.body;
     console.log("ChatId" , ChatId)
     console.log("MessageId ", MessageId)
     console.log("Name" , Name)
@@ -15,6 +15,7 @@ export const AddChatMessage = async (req, res) => {
       !MessageId ||
       !Name ||
       !Role ||
+      !Model ||
       typeof Content !== "string" ||
       !Content.trim()
     ) {
@@ -29,6 +30,7 @@ export const AddChatMessage = async (req, res) => {
       MessageId,
       Name,
       Role,
+      Model,
       Content: Content.trim(),
     //   ...(time && { time }),
     });

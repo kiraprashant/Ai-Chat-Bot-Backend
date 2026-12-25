@@ -4,9 +4,11 @@ import ChatHistoryModel from "../Models/ChatHistoryModel.js";
 // Create chat history
 export const AddChatHistory = async (req, res) => {
   try {
-    const { ChatId, Title, Email, Created_At} = req.body;
+    const { ChatId,Title,Created_At} = req.body;
 
-    if (!ChatId || !Title || !Email || !Created_At) {
+    console.log(req.body, ": ChatId")
+
+    if (!ChatId || !Title ) {
       return res.status(400).json({
         success: false,
         msg: "ChatId, name, and email are required",
@@ -14,9 +16,9 @@ export const AddChatHistory = async (req, res) => {
     }
 
     const chatHistory = await ChatHistoryModel.create({
+      UserId:req.user?.userId,
       ChatId,
       Title,
-      Email,
       Created_At
     });
 
@@ -38,11 +40,11 @@ export const AddChatHistory = async (req, res) => {
 // Get all chats for a user
 export const GetChatHistory = async (req, res) => {
   try {
-    const Email = req.user.Email;
+    const userId = req.user.userId;
 
-    console.log("Email :",Email)
+    console.log("userId Getchat history:",userId)
 
-    const chatHistory = await ChatHistoryModel.find({ Email })
+    const chatHistory = await ChatHistoryModel.find({UserId:userId })
       .sort({ Created_At: -1 })
       .lean();
 
